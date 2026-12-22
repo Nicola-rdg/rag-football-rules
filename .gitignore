@@ -6,3 +6,6 @@ __pycache__/
 *.npy
 
 notes.md
+
+data/processed/
+test/
