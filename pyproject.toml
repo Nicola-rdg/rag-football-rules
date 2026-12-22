@@ -1,0 +1,10 @@
+[project]
+name = "rag-football-rules"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.4.6",
+    "ollama>=0.6.5",
+    "pymupdf>=2.3",
+    "sentence-transformers>=6.3.0",
+]
