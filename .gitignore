@@ -8,4 +8,4 @@ __pycache__/
 notes.md
 
 data/processed/
-test/
+notebooks/
