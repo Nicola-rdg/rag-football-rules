@@ -2,8 +2,6 @@
 
 Poser une question sur les règles du football en langage courant, et obtenir une réponse tirée du règlement officiel, avec la page.
 
-> Projet en cours : le code n'est pas encore publié.
-
 ## Pourquoi ce projet
 
 J'ai joué au football pendant plusieurs années. Je connais donc assez bien les règles pour juger moi-même si une réponse est bonne.
@@ -34,4 +32,4 @@ Résultat : à venir.
 
 ## Document utilisé
 
-[Lois du Jeu 2026/27](https://downloads.theifab.com/downloads/lois-du-jeu-202627-pages-simples?l=fr), publiées par l'IFAB. Le PDF n'est pas dans ce dépôt : il faut le télécharger et le placer dans `data/raws/`.
+[Lois du Jeu 2026/27](https://downloads.theifab.com/downloads/lois-du-jeu-202627-pages-simples?l=fr), publiées par l'IFAB. Le PDF n'est pas dans ce dépôt : il faut le télécharger et le placer dans `data/raw/`.
