@@ -33,19 +33,27 @@ uv run src/build_index.py
 
 ```
 uv run src/main.py       # poser une question
-uv run src/evaluate.py   # mesurer la recherche
+uv run src/evaluate.py   # évaluer le retrieval
 ```
 
-## Évaluation
+## Évaluation du retrieval
 
-20 questions, avec pour chacune la ou les pages attendues. La mesure : combien de fois une bonne page est dans les 5 premiers résultats.
+Pour l'instant, seule la recherche des pages (le retrieval) est évaluée. Les réponses du modèle ne le sont pas encore.
 
-**Résultat de la première version : 13/20.**
+Le test contient 20 questions, avec pour chacune la ou les pages attendues, et 40 variantes : les mêmes questions posées avec d'autres mots. La recherche renvoie 5 pages par question.
 
-Ce score mesure seulement la recherche, pas la réponse finale. Limites déjà vues :
+| Score du retrieval (top 5) | Questions | Variantes |
+|---|---|---|
+| Au moins une bonne page trouvée | **13/20** | **23/40** |
+| Recall | 0,59 | 0,54 |
+| Precision | 0,15 | 0,15 |
 
-- Le résultat dépend beaucoup des mots utilisés : une question reformulée peut faire perdre la bonne page.
-- Le modèle répond parfois qu'il ne trouve pas, même quand la bonne page est dans les 5 résultats.
+- **Recall** : part des pages attendues qui sont trouvées.
+- **Precision** : part des 5 pages trouvées qui sont attendues. Elle est forcément basse : il n'y a souvent qu'une page attendue, donc le maximum possible sur ce test est 0,29.
+
+Limites déjà vues :
+
+- Le résultat dépend beaucoup des mots utilisés. Avec « le ballon touche l'arbitre », la bonne page est trouvée. Avec « la balle percute l'arbitre », elle ne l'est plus.
 - Une page contient souvent plusieurs règles, donc une règle précise peut être mal représentée.
 - Les pages d'amendements contiennent d'anciennes règles barrées, et la rature disparaît à l'extraction du texte.
 
@@ -55,9 +63,9 @@ Ce score mesure seulement la recherche, pas la réponse finale. Limites déjà v
 - [x] Extraire et découper le PDF
 - [x] Rechercher les passages
 - [x] Générer la réponse avec la page
-- [x] Mesurer la recherche
-- [ ] Tester des questions reformulées
-- [ ] Mesurer les réponses finales
+- [x] Évaluer le retrieval
+- [x] Tester des questions reformulées
+- [ ] Évaluer les réponses du modèle
 - [ ] Retirer les pages d'amendements
 - [ ] Découper par sous-partie plutôt que par page
 
