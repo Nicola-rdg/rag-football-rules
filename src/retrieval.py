@@ -15,8 +15,9 @@ def load_index():
         passages = json.load(f)
     return passages, embeddings
 
+model = SentenceTransformer(EMBEDDING_MODEL)
+
 def retrieve(query, chunks, embeddings, top_n=5):
-    model = SentenceTransformer(EMBEDDING_MODEL)
     query_embedding = model.encode("query: " + query, normalize_embeddings=True)
     scores = embeddings @ query_embedding
     top_idx = np.argsort(-scores)[:top_n]

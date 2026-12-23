@@ -8,27 +8,58 @@ J'ai joué au football pendant plusieurs années. Je connais donc assez bien les
 
 Le sujet est aussi intéressant pour la recherche de texte : un joueur demande « le gardien peut-il prendre une passe à la main ? », mais le règlement ne le dit pas avec ces mots.
 
-## Fonctionnement prévu
+## Fonctionnement
 
-1. **Découpage** : le PDF est coupé en passages, en gardant le numéro de page.
-2. **Recherche** : la question et les passages sont transformés en vecteurs, et on garde les 5 passages les plus proches.
-3. **Réponse** : un modèle de langage répond uniquement à partir de ces passages, cite la page, et dit quand il ne trouve pas.
+1. **Découpage** : une page du PDF = un passage, avec son numéro. Les pages presque vides sont ignorées, il reste 202 passages.
+2. **Recherche** : la question et les passages sont transformés en vecteurs avec `multilingual-e5-small`, et on garde les 5 passages les plus proches.
+3. **Réponse** : un modèle local (`ministral-3:3b`, avec Ollama) reçoit ces passages. Il a pour consigne de répondre uniquement avec eux, de citer la page et de dire quand il ne trouve pas.
 
 La recherche est écrite en Python avec NumPy, sans LangChain ni base vectorielle, pour comprendre chaque étape.
 
+## Installation
+
+Il faut [uv](https://docs.astral.sh/uv/) et [Ollama](https://ollama.com/).
+
+1. Télécharger le PDF (lien en bas de page) et l'enregistrer sous `data/raw/lois-du-jeu-2026-27.pdf`.
+2. Lancer ces commandes depuis la racine du projet :
+
+```
+uv sync
+ollama pull ministral-3:3b
+uv run src/build_index.py
+```
+
+## Utilisation
+
+```
+uv run src/main.py       # poser une question
+uv run src/evaluate.py   # mesurer la recherche
+```
+
 ## Évaluation
 
-20 questions, avec pour chacune la page attendue. La mesure : combien de fois la bonne page est dans les 5 premiers résultats.
+20 questions, avec pour chacune la ou les pages attendues. La mesure : combien de fois une bonne page est dans les 5 premiers résultats.
 
-Résultat : à venir.
+**Résultat de la première version : 13/20.**
+
+Ce score mesure seulement la recherche, pas la réponse finale. Limites déjà vues :
+
+- Le résultat dépend beaucoup des mots utilisés : une question reformulée peut faire perdre la bonne page.
+- Le modèle répond parfois qu'il ne trouve pas, même quand la bonne page est dans les 5 résultats.
+- Une page contient souvent plusieurs règles, donc une règle précise peut être mal représentée.
+- Les pages d'amendements contiennent d'anciennes règles barrées, et la rature disparaît à l'extraction du texte.
 
 ## Avancement
 
-- [ ] Écrire les 20 questions
-- [ ] Extraire et découper le PDF
-- [ ] Rechercher les passages
-- [ ] Générer la réponse avec la page
-- [ ] Mesurer les résultats
+- [x] Écrire les 20 questions
+- [x] Extraire et découper le PDF
+- [x] Rechercher les passages
+- [x] Générer la réponse avec la page
+- [x] Mesurer la recherche
+- [ ] Tester des questions reformulées
+- [ ] Mesurer les réponses finales
+- [ ] Retirer les pages d'amendements
+- [ ] Découper par sous-partie plutôt que par page
 
 ## Document utilisé
 
